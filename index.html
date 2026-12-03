@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>solvic.de — Enterprise Systems, Elevated by Design &amp; Automation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B1120',
+            surface: '#F8FAFC',
+            cobalt: '#2563EB',
+            emeraldLegal: '#059669',
+            borderSubtle: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: [
+              'ui-sans-serif',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"Segoe UI"',
+              'Roboto',
+              '"Helvetica Neue"',
+              'Arial',
+              'sans-serif'
+            ],
+            mono: [
+              'ui-monospace',
+              'SFMono-Regular',
+              'Menlo',
+              'Monaco',
+              'Consolas',
+              'monospace'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Strict GDPR zero-external-font architectural styling */
+    .arch-grid-dark {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .arch-grid-light {
+      background-image: linear-gradient(to right, rgba(11, 17, 32, 0.035) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(11, 17, 32, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .compare-stage {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    /* Custom accessible range input overlay for keyboard & assistive support */
+    .slider-range-overlay {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .slider-range-overlay::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .slider-range-overlay::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: transparent;
+      border: 0;
+      cursor: ew-resize;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-900 antialiased selection:bg-cobalt selection:text-white overflow-x-hidden">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 glass-header border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14">
+        <!-- Crisp Typographic Wordmark 'SOLVIC' + Subtle '.de' -->
+        <a href="#top" class="inline-flex items-baseline gap-1 group focus:outline-none">
+          <span class="text-lg sm:text-xl font-bold tracking-wider uppercase text-obsidian group-hover:text-cobalt transition-colors">SOLVIC</span>
+          <span class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-borderSubtle">.de</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#diagnostics" data-i18n="nav_diagnostics" class="hover:text-cobalt transition-colors">Diagnostics</a>
+          <a href="#comparison" data-i18n="nav_before_after" class="hover:text-cobalt transition-colors">Before &amp; After</a>
+          <a href="#services" data-i18n="nav_services" class="hover:text-cobalt transition-colors">Services</a>
+          <a href="#delivery" data-i18n="nav_delivery" class="hover:text-cobalt transition-colors">Delivery Model</a>
+          <a href="#pricing" data-i18n="nav_pricing" class="hover:text-cobalt transition-colors">Pricing</a>
+        </nav>
+
+        <!-- Right Controls: EN / DE Toggle + Primary CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-borderSubtle" role="group" aria-label="Language Switcher">
+            <button id="lang-btn-en" type="button" onclick="setLanguage('en')" class="px-2 py-1 text-xs font-semibold rounded-md transition-all bg-white text-obsidian shadow-sm">
+              EN
+            </button>
+            <button id="lang-btn-de" type="button" onclick="setLanguage('de')" class="px-2 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-obsidian">
+              DE
+            </button>
+          </div>
+
+          <a href="#intake" data-i18n="nav_cta" class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-cobalt hover:bg-blue-700 text-white shadow-sm transition-all">
+            Book 20-Min Audit
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg border border-borderSubtle text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-borderSubtle space-y-1.5 text-sm">
+        <a href="#diagnostics" onclick="toggleMobileNav()" data-i18n="nav_diagnostics" class="block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Diagnostics</a>
+        <a href="#comparison" onclick="toggleMobileNav()" data-i18n="nav_before_after" class="block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Before &amp; After</a>
+        <a href="#services" onclick="toggleMobileNav()" data-i18n="nav_services" class="block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Services</a>
+        <a href="#delivery" onclick="toggleMobileNav()" data-i18n="nav_delivery" class="block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Delivery Model</a>
+        <a href="#pricing" onclick="toggleMobileNav()" data-i18n="nav_pricing" class="block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-100">Pricing</a>
+        <a href="#intake" onclick="toggleMobileNav()" data-i18n="nav_cta" class="block px-3 py-3 rounded-xl bg-cobalt text-white font-semibold text-center mt-2">Book 20-Min Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (ABOVE THE FOLD) -->
+  <section id="top" class="relative bg-obsidian arch-grid-dark text-white border-b border-slate-800 overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[34rem] h-[24rem] rounded-full bg-cobalt/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-10 w-[26rem] h-[18rem] rounded-full bg-emeraldLegal/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-4xl">
+        <!-- Hero Compliance Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-slate-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emeraldLegal"></span>
+          <span data-i18n="hero_badge">DACH ENTERPRISE CONSULTING • BERLIN &amp; REMOTE • EU AI ACT ART. 50 READY</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 data-i18n="hero_headline" class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white mb-6">
+          Enterprise Systems, Elevated by Design &amp; Automation.
+        </h1>
+
+        <!-- Sub-headline -->
+        <p data-i18n="hero_subheadline" class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mb-4">
+          Solvic modernizes complex legacy B2B backends across Germany, Austria, and Switzerland—pairing intuitive human-centric UI/UX design with automated QA pipelines and EU-compliant AI workflows.
+        </p>
+        <p class="text-xs sm:text-sm font-mono text-slate-400 mb-9">
+          <span class="text-white font-semibold">solvic.de</span> — Creative Strategy. Complex Problem Solving.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-14">
+          <a href="#intake" data-i18n="hero_cta_primary" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-cobalt hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition-all">
+            <span>Book a 20-Minute Tech Debt &amp; UX Audit</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#comparison" data-i18n="hero_cta_secondary" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-semibold text-sm sm:text-base transition-all">
+            <span>Test Before &amp; After Modernization</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Credibility & Sovereignty Bar -->
+      <div class="pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <p data-i18n="hero_credibility" class="text-xs sm:text-sm text-slate-300 font-medium">
+          30+ Years Combined Pedigree Across Enterprise Software
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emeraldLegal/15 border border-emeraldLegal/40 text-emerald-300 text-xs font-mono font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span data-i18n="badge_sovereignty">100% EU Data Sovereignty</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-slate-200 text-xs font-mono font-semibold">
+            <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span data-i18n="badge_contracts">Deliverable-Based B2B Contracts</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE 'SYMPTOM-TO-SOLUTION' DIAGNOSTIC SELECTOR -->
+  <section id="diagnostics" class="py-16 sm:py-24 bg-surface arch-grid-light border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 sm:mb-12">
+        <span data-i18n="diag_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-cobalt mb-2">Interactive Architecture Diagnosis</span>
+        <h2 data-i18n="diag_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mb-3">
+          Where Is Your System Slowing You Down?
+        </h2>
+        <p data-i18n="diag_subheading" class="text-slate-600 text-base sm:text-lg">
+          Select an operational bottleneck below to inspect Solvic’s root-cause analysis, concrete deliverables, and estimated ROI prescription.
+        </p>
+      </div>
+
+      <!-- Three Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-8" role="tablist" aria-label="Operational Bottleneck Selector">
+        <!-- Card 1 -->
+        <button type="button" id="diag-btn-adoption" onclick="selectDiagnostic('adoption')" class="diag-selector text-left p-6 rounded-2xl bg-white border-2 border-cobalt shadow-md transition-all focus:outline-none">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-9 h-9 rounded-lg bg-blue-50 text-cobalt font-mono text-xs font-bold flex items-center justify-center border border-blue-100">01</span>
+            <span class="diag-pill text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-cobalt text-white">Active Diagnosis</span>
+          </div>
+          <h3 data-i18n="diag_card1_title" class="text-lg font-bold text-obsidian mb-2">Low User Adoption &amp; Legacy Friction</h3>
+          <p data-i18n="diag_card1_desc" class="text-sm text-slate-600 leading-relaxed">
+            Internal teams struggle with dated ERP/B2B interfaces, excessive clicks, and fragmented role permissions.
+          </p>
+        </button>
+
+        <!-- Card 2 -->
+        <button type="button" id="diag-btn-qa" onclick="selectDiagnostic('qa')" class="diag-selector text-left p-6 rounded-2xl bg-white border border-borderSubtle hover:border-slate-300 shadow-sm transition-all focus:outline-none">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold flex items-center justify-center border border-borderSubtle">02</span>
+            <span class="diag-pill text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Select Symptom</span>
+          </div>
+          <h3 data-i18n="diag_card2_title" class="text-lg font-bold text-obsidian mb-2">Slow Release Cycles &amp; Manual QA</h3>
+          <p data-i18n="diag_card2_desc" class="text-sm text-slate-600 leading-relaxed">
+            Days lost to manual regression testing, recurring production bugs, and fragile CI/CD deployments.
+          </p>
+        </button>
+
+        <!-- Card 3 -->
+        <button type="button" id="diag-btn-ai" onclick="selectDiagnostic('ai')" class="diag-selector text-left p-6 rounded-2xl bg-white border border-borderSubtle hover:border-slate-300 shadow-sm transition-all focus:outline-none">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold flex items-center justify-center border border-borderSubtle">03</span>
+            <span class="diag-pill text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Select Symptom</span>
+          </div>
+          <h3 data-i18n="diag_card3_title" class="text-lg font-bold text-obsidian mb-2">Stalled AI Readiness &amp; Compliance Risk</h3>
+          <p data-i18n="diag_card3_desc" class="text-sm text-slate-600 leading-relaxed">
+            Technical debt and GDPR / EU AI Act Art. 50 uncertainty block safe internal AI workflow adoption.
+          </p>
+        </button>
+      </div>
+
+      <!-- Dynamic Diagnostic Prescription Panel -->
+      <div id="diagnostic-prescription" class="rounded-2xl bg-white border border-borderSubtle shadow-lg overflow-hidden animate-panel">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 'BEFORE & AFTER' LEGACY ERP MODERNIZATION COMPARISON SLIDER -->
+  <section id="comparison" class="py-16 sm:py-24 bg-white border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span data-i18n="comp_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-cobalt mb-2">Interactive Modernization Benchmark</span>
+          <h2 data-i18n="comp_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mb-3">
+            Before &amp; After: Legacy ERP Modernization
+          </h2>
+          <p data-i18n="comp_subheading" class="text-slate-600 text-base sm:text-lg">
+            Drag the divider across the interface to compare an unoptimized legacy B2B monolith against a Solvic-engineered workspace.
+          </p>
+        </div>
+
+        <!-- Quick-View Buttons -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-borderSubtle self-start gap-1">
+          <button type="button" id="view-btn-legacy" onclick="setComparePosition(90)" data-i18n="comp_btn_legacy" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-700 hover:bg-white transition-all">
+            Legacy View
+          </button>
+          <button type="button" id="view-btn-split" onclick="setComparePosition(50)" data-i18n="comp_btn_split" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-cobalt shadow-sm transition-all">
+            50/50 Split
+          </button>
+          <button type="button" id="view-btn-modern" onclick="setComparePosition(10)" data-i18n="comp_btn_modern" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-700 hover:bg-white transition-all">
+            Solvic Modernized
+          </button>
+        </div>
+      </div>
+
+      <!-- Draggable Split-Screen Comparison Container -->
+      <div id="compare-stage" class="compare-stage relative w-full h-[520px] sm:h-[470px] rounded-2xl border border-slate-300 shadow-xl overflow-hidden bg-obsidian">
+
+        <!-- UNDERNEATH LAYER (RIGHT SIDE): AFTER — SOLVIC MODERNIZED WORKSPACE -->
+        <div class="absolute inset-0 bg-obsidian text-white p-4 sm:p-7 flex flex-col justify-between">
+          <!-- Modern Top Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span data-i18n="comp_after_label" class="px-2.5 py-1 rounded-md bg-cobalt/25 border border-blue-400/40 text-blue-200 text-xs font-mono font-semibold">
+                AFTER (Solvic Modernized Workspace)
+              </span>
+              <span class="hidden md:inline text-xs font-mono text-slate-400">Keycloak OIDC • RBAC Active</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldLegal/20 border border-emeraldLegal/50 text-emerald-300 text-[11px] sm:text-xs font-mono font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Playwright CI/CD Gate: 99.4% Passed
+              </span>
+            </div>
+          </div>
+
+          <!-- Modern Dashboard Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto py-2">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[11px] font-mono uppercase text-slate-400 mb-1">Procurement Queue</div>
+              <div class="text-2xl font-bold text-white">14 Ready</div>
+              <div class="text-xs text-emerald-400 mt-1">2-click bulk approval enabled</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-[11px] font-mono uppercase text-slate-400 mb-1">Audit &amp; Data Residency</div>
+              <div class="text-2xl font-bold text-white">Frankfurt EU</div>
+              <div class="text-xs text-slate-300 mt-1">Zero external PII egress</div>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-950/50 border border-blue-500/40">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-mono uppercase text-blue-300">EU AI Act Art. 50</span>
+                <span class="px-1.5 py-0.5 rounded bg-emeraldLegal/25 text-emerald-300 text-[10px] font-mono">DISCLOSED</span>
+              </div>
+              <div class="text-sm font-semibold text-white leading-snug">AI-Assisted Anomaly Flag</div>
+              <div class="text-xs text-blue-200 mt-1">Human Sign-Off Required</div>
+            </div>
+          </div>
+
+          <!-- Modern Interactive Action Row -->
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400">PO-2026-8841</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-mono">
+                  AI-Assisted Anomaly Flag • Human Sign-Off Required
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">Supplier variance +12.4% detected automatically. Ready for 2-click reviewer sign-off.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-3.5 py-2 rounded-lg bg-cobalt text-white text-xs font-semibold">Approve (2-Click)</span>
+              <span class="px-3 py-2 rounded-lg bg-white/10 text-slate-200 text-xs font-mono">Audit Log</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OVERLAY LAYER (LEFT SIDE, CLIPPED BY SLIDER): BEFORE — LEGACY MONOLITH ERP -->
+        <div id="compare-before-layer" class="absolute inset-0 bg-slate-200 text-slate-800 p-4 sm:p-7 flex flex-col justify-between border-r-2 border-cobalt" style="clip-path: inset(0 50% 0 0);">
+          <!-- Dated Legacy Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-slate-400 bg-slate-300 -mx-4 -mt-4 sm:-mx-7 sm:-mt-7 px-4 pt-4 sm:px-7 sm:pt-5">
+            <div class="flex items-center gap-2">
+              <span data-i18n="comp_before_label" class="px-2.5 py-1 rounded bg-slate-700 text-white text-xs font-mono font-semibold">
+                BEFORE (Legacy Monolith ERP)
+              </span>
+              <span class="text-xs font-mono text-slate-700">v4.2_build_2014 (No SSO)</span>
+            </div>
+            <span class="px-2 py-0.5 bg-red-200 border border-red-500 text-red-900 text-xs font-mono font-bold">
+              ERR_409_PEND • SESSION TIMEOUT 15M
+            </span>
+          </div>
+
+          <!-- Cluttered Legacy Warnings & Tabular Data -->
+          <div class="my-auto space-y-3 py-2">
+            <div class="p-2.5 bg-amber-100 border border-amber-500 text-amber-950 text-xs font-mono flex flex-wrap items-center justify-between gap-2">
+              <span>[!] WARNING: Manual CSV export required before batch reconciliation. Do not refresh browser.</span>
+              <span class="underline font-bold">EXPORT_RAW.CSV</span>
+            </div>
+
+            <div class="border border-slate-400 bg-slate-100 overflow-hidden text-xs font-mono">
+              <div class="grid grid-cols-4 bg-slate-300 border-b border-slate-400 px-2.5 py-1.5 font-bold text-slate-800">
+                <span>REC_ID</span>
+                <span>STATUS_CD</span>
+                <span>APPROVAL_PATH</span>
+                <span>QA_STATE</span>
+              </div>
+              <div class="grid grid-cols-4 border-b border-slate-300 px-2.5 py-1.5 text-slate-700">
+                <span>#8841-A</span>
+                <span class="text-red-700 font-bold">ERR_409_PEND</span>
+                <span>Step 3 of 14 clicks</span>
+                <span>Manual Excel</span>
+              </div>
+              <div class="grid grid-cols-4 border-b border-slate-300 px-2.5 py-1.5 text-slate-700">
+                <span>#8842-B</span>
+                <span>LOCKED_USR</span>
+                <span>Step 1 of 14 clicks</span>
+                <span>Untested</span>
+              </div>
+              <div class="grid grid-cols-4 px-2.5 py-1.5 text-slate-700">
+                <span>#8843-C</span>
+                <span class="text-red-700 font-bold">ERR_409_PEND</span>
+                <span>Step 9 of 14 clicks</span>
+                <span>Opaque Script</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legacy Bottom Status Bar -->
+          <div class="bg-slate-300 border border-slate-400 p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-700">
+            <span>Bottleneck: 14-click approval chain • Zero AI disclosure • 4-day manual regression cycle</span>
+            <span class="px-2.5 py-1 bg-slate-400/60 border border-slate-500 text-slate-900 font-semibold">[LEGACY_SUBMIT_FORM]</span>
+          </div>
+        </div>
+
+        <!-- DRAGGABLE VERTICAL DIVIDER LINE & HANDLE -->
+        <div id="compare-divider" class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-cobalt shadow-[0_0_15px_rgba(37,99,235,0.9)]" style="left: 50%;">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-cobalt text-white border-2 border-white shadow-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Accessible Native Range Input Overlay for Seamless Mouse, Touch & Keyboard Dragging -->
+        <input id="compare-range" type="range" min="5" max="95" value="50" aria-label="Before and After Comparison Slider" class="slider-range-overlay absolute inset-0 w-full h-full z-20 opacity-0" />
+      </div>
+
+      <!-- Three Tangible ROI Metric Callouts Below Slider -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8">
+        <div class="p-6 rounded-2xl bg-surface border border-borderSubtle flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-cobalt flex items-center justify-center font-mono font-bold text-sm shrink-0">
+            QA
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">-68%</div>
+            <div data-i18n="roi_1_label" class="text-sm font-semibold text-slate-700 mt-0.5">Regression Testing Time</div>
+            <p class="text-xs text-slate-500 mt-1">Automated Playwright &amp; Cypress gates embedded directly in CI/CD.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-borderSubtle flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-cobalt flex items-center justify-center font-mono font-bold text-sm shrink-0">
+            UX
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">+3.4x</div>
+            <div data-i18n="roi_2_label" class="text-sm font-semibold text-slate-700 mt-0.5">Internal User Adoption</div>
+            <p class="text-xs text-slate-500 mt-1">Role-based interfaces replacing 14-step legacy approval bottlenecks.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-borderSubtle flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 text-emeraldLegal flex items-center justify-center font-mono font-bold text-sm shrink-0">
+            EU
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">100%</div>
+            <div data-i18n="roi_3_label" class="text-sm font-semibold text-slate-700 mt-0.5">EU Data Residency</div>
+            <p class="text-xs text-slate-500 mt-1">Production codebases and client PII remain strictly inside Germany/EU.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPLETE 5-PILLAR SERVICE CATALOG & OPERATIONAL TRANSPARENCY -->
+  <section id="services" class="py-16 sm:py-24 bg-surface arch-grid-light border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 sm:mb-12">
+        <span data-i18n="serv_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-cobalt mb-2">Declared Service Catalog</span>
+        <h2 data-i18n="serv_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mb-3">
+          Five Focused Engineering &amp; Design Pillars
+        </h2>
+        <p data-i18n="serv_subheading" class="text-slate-600 text-base sm:text-lg">
+          Every engagement is scoped around concrete technical artifacts, measurable quality gates, and strict regulatory clarity.
+        </p>
+      </div>
+
+      <!-- Interactive Pillar Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Service Pillars">
+        <button type="button" onclick="selectServicePillar(0)" id="pillar-tab-0" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white shadow-sm transition-all">
+          1. 2-Week Diagnostic Audits
+        </button>
+        <button type="button" onclick="selectServicePillar(1)" id="pillar-tab-1" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-borderSubtle hover:border-slate-300 transition-all">
+          2. UI/UX &amp; EU AI Act Art. 50
+        </button>
+        <button type="button" onclick="selectServicePillar(2)" id="pillar-tab-2" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-borderSubtle hover:border-slate-300 transition-all">
+          3. Legacy Modernization &amp; IAM
+        </button>
+        <button type="button" onclick="selectServicePillar(3)" id="pillar-tab-3" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-borderSubtle hover:border-slate-300 transition-all">
+          4. QA Automation &amp; CI/CD
+        </button>
+        <button type="button" onclick="selectServicePillar(4)" id="pillar-tab-4" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-borderSubtle hover:border-slate-300 transition-all">
+          5. Enterprise AI Workflows
+        </button>
+      </div>
+
+      <!-- Active Pillar Detail Card -->
+      <div id="pillar-detail-card" class="rounded-2xl bg-white border border-borderSubtle p-6 sm:p-8 lg:p-10 shadow-md mb-8 animate-panel">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Governance & Scope Transparency Callout Box -->
+      <div class="rounded-2xl bg-white border-l-4 border-l-emeraldLegal border border-borderSubtle p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-4xl">
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emeraldLegal">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Governance &amp; Scope Transparency Declaration (§ 18 EStG / DSGVO)</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-obsidian">
+              100% Deliverable-Based Consulting — Zero Shadow Services, Zero Labor Leasing
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Solvic operates exclusively within the five intellectual engineering and design pillars cataloged above. We engage strictly via independent, deliverable-based B2B service agreements (<span class="font-medium text-slate-800">Werk- und Dienstverträge</span>). Solvic does <strong class="text-slate-900">not</strong> resell third-party software licenses or hardware, does <strong class="text-slate-900">not</strong> operate commission brokerage, and does <strong class="text-slate-900">not</strong> perform temporary staffing or labor leasing (<strong class="text-slate-900">Keine Arbeitnehmerüberlassung</strong>).
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-col gap-2 text-xs font-mono">
+            <span class="px-3 py-2 rounded-lg bg-emerald-50 text-emeraldLegal border border-emerald-200 font-semibold">✓ Keine Arbeitnehmerüberlassung</span>
+            <span class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 border border-borderSubtle font-semibold">✓ Zero Hardware/License Reselling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HYBRID DACH DELIVERY MODEL & LEADERSHIP -->
+  <section id="delivery" class="py-16 sm:py-24 bg-obsidian arch-grid-dark text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span data-i18n="deliv_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-2">Dual-Tier Execution Architecture</span>
+        <h2 data-i18n="deliv_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+          Hybrid DACH Delivery Model &amp; Leadership
+        </h2>
+        <p data-i18n="deliv_subheading" class="text-slate-300 text-base sm:text-lg">
+          On-site Berlin engineering accountability paired with senior remote UX and AI strategy—separated by a strict EU Data Sovereignty Firewall.
+        </p>
+      </div>
+
+      <!-- Two-Column Architectural Split + Central Firewall -->
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-stretch">
+        <!-- Left Column: On-Site in Berlin, Germany -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-white/15 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-cobalt/20 border border-blue-400/40 text-blue-300 text-xs font-mono font-semibold">
+                ON-SITE IN BERLIN, GERMANY
+              </span>
+              <span class="text-xs font-mono text-emerald-400">EU Production Zone</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">Shruthi Sairam</h3>
+            <p class="text-sm font-semibold text-blue-300 mb-4">Founder, Managing Director • MCA &amp; MBA</p>
+
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Enterprise UX Design Specialist with deep architectural experience designing mission-critical B2B platforms and scalable design systems.
+            </p>
+
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-cobalt font-bold mt-0.5">→</span>
+                <span>On-site DACH discovery workshops, requirements engineering &amp; executive reporting</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-cobalt font-bold mt-0.5">→</span>
+                <span>Full-stack B2B architecture (React, Node.js, Express, MongoDB) &amp; Keycloak / OIDC / RBAC security</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-cobalt font-bold mt-0.5">→</span>
+                <span>Playwright / Cypress / Selenium QA automation pipelines &amp; German regulatory compliance</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-white/10 text-xs font-mono text-emerald-300">
+            All production codebases, live environments &amp; EU client PII remain strictly inside Germany/EU.
+          </div>
+        </div>
+
+        <!-- Center Column: EU Data Sovereignty Firewall Indicator -->
+        <div class="lg:col-span-1 flex lg:flex-col items-center justify-center py-2">
+          <div class="w-full lg:w-px h-px lg:h-full bg-gradient-to-r lg:bg-gradient-to-b from-transparent via-emeraldLegal to-transparent relative flex items-center justify-center">
+            <div class="px-3 py-2 rounded-xl bg-emerald-950 border border-emeraldLegal text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider text-center shadow-lg whitespace-nowrap lg:whitespace-normal">
+              EU Data Sovereignty Firewall
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Remote Strategic Design Engine -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-white/15 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-mono font-semibold">
+                REMOTE STRATEGIC DESIGN ENGINE
+              </span>
+              <span class="text-xs font-mono text-slate-400">GDPR SCCs • Anonymized</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">Sarath Kumar K V</h3>
+            <p class="text-sm font-semibold text-blue-300 mb-4">Strategic Co-Founder &amp; Director of Design Strategy • Enterprise UX / CUA</p>
+
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Enterprise UX Design Specialist with prior strategic architecture contributions across IBM, Microsoft, and Salesforce ecosystems.
+            </p>
+
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-400 font-bold mt-0.5">→</span>
+                <span>Enterprise UX systems, scalable component libraries &amp; legacy UI modernization roadmaps</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-400 font-bold mt-0.5">→</span>
+                <span>EU AI Act Article 50 interface transparency patterns &amp; human-in-the-loop workflow mapping</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-400 font-bold mt-0.5">→</span>
+                <span>Technical AI feasibility blueprints eliminating big-agency management overhead</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-white/10 text-xs font-mono text-slate-300">
+            Operates strictly on anonymized, non-production specifications under EU GDPR Standard Contractual Clauses (SCCs).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PRODUCTIZED ENGAGEMENT TIERS (TRANSPARENT DACH PRICING) -->
+  <section id="pricing" class="py-16 sm:py-24 bg-surface arch-grid-light border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 sm:mb-12">
+        <span data-i18n="price_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-cobalt mb-2">Transparent DACH Pricing</span>
+        <h2 data-i18n="price_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mb-3">
+          Productized Engagement Tiers
+        </h2>
+        <p data-i18n="price_subheading" class="text-slate-600 text-base sm:text-lg">
+          Clear scope, predictable monthly volume, and zero hidden agency retainers. All rates exclude statutory VAT (zzgl. USt.).
+        </p>
+      </div>
+
+      <!-- 4 Pricing Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+        <!-- Card 1: Entry Sprint -->
+        <div class="rounded-2xl bg-white border border-borderSubtle p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="text-xs font-mono font-semibold uppercase text-slate-500 mb-2">Entry Sprint</div>
+            <h3 class="text-lg font-bold text-obsidian mb-2">2-Week Diagnostic Audit</h3>
+            <div class="text-2xl font-bold text-obsidian mb-1">Fixed-Scope</div>
+            <div class="text-xs font-mono text-slate-500 mb-5">10 Business Days • Rapid Entry</div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>Written UX &amp; Tech Debt Audit Report</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>Prioritized Remediation Roadmap</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>Effort-to-ROI Impact Matrix</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectTierAndScroll('Entry Sprint: 2-Week Diagnostic Audit')" data-i18n="tier_select_btn" class="w-full py-3 px-4 rounded-xl border border-slate-300 hover:border-obsidian text-obsidian font-semibold text-sm transition-colors">
+            Select Tier
+          </button>
+        </div>
+
+        <!-- Card 2: Tier 1 -->
+        <div class="rounded-2xl bg-white border border-borderSubtle p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="text-xs font-mono font-semibold uppercase text-slate-500 mb-2">Tier 1</div>
+            <h3 class="text-lg font-bold text-obsidian mb-2">Advisory Retainer</h3>
+            <div class="text-2xl font-bold text-obsidian mb-1">€2,500 <span class="text-sm font-normal text-slate-500">/ mo</span></div>
+            <div class="text-xs font-mono text-slate-500 mb-5">~20 hrs / month • Strategic Oversight</div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>Monthly UX &amp; Usability Audits</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>AI Workflow Feasibility Mapping</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldLegal font-bold">✓</span><span>Senior Architectural Code Review</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectTierAndScroll('Tier 1: Advisory Retainer (€2,500/mo)')" data-i18n="tier_select_btn" class="w-full py-3 px-4 rounded-xl border border-slate-300 hover:border-obsidian text-obsidian font-semibold text-sm transition-colors">
+            Select Tier
+          </button>
+        </div>
+
+        <!-- Card 3: Tier 2 (Most Popular) -->
+        <div class="rounded-2xl bg-white border-2 border-cobalt p-6 flex flex-col justify-between shadow-xl relative">
+          <div class="absolute -top-3.5 right-5 px-3 py-1 rounded-full bg-cobalt text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow">
+            Most Popular
+          </div>
+          <div>
+            <div class="text-xs font-mono font-semibold uppercase text-cobalt mb-2">Tier 2</div>
+            <h3 class="text-lg font-bold text-obsidian mb-2">Modernization Pod</h3>
+            <div class="text-2xl font-bold text-obsidian mb-1">€9,200 – €10,000 <span class="text-sm font-normal text-slate-500">/ mo</span></div>
+            <div class="text-xs font-mono text-slate-500 mb-5">~80 hrs / month • Core Execution</div>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+              <li class="flex items-start gap-2"><span class="text-cobalt font-bold">✓</span><span>Active Legacy Code &amp; IAM Refactoring</span></li>
+              <li class="flex items-start gap-2"><span class="text-cobalt font-bold">✓</span><span>Continuous CI/CD QA Automation</span></li>
+              <li class="flex items-start gap-2"><span class="text-cobalt font-bold">✓</span><span>UI/UX &amp; EU AI Act Art. 50 Sprints</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectTierAndScroll('Tier 2: Modernization Pod (€9,200–€10,000/mo)')" data-i18n="tier_select_btn" class="w-full py-3 px-4 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-colors">
+            Select Tier
+          </button>
+        </div>
+
+        <!-- Card 4: Tier 3 -->
+        <div class="rounded-2xl bg-obsidian text-white border border-slate-800 p-6 flex flex-col justify-between shadow-md">
+          <div>
+            <div class="text-xs font-mono font-semibold uppercase text-blue-400 mb-2">Tier 3</div>
+            <h3 class="text-lg font-bold text-white mb-2">Enterprise Partnership</h3>
+            <div class="text-2xl font-bold text-white mb-1">€18,400+ <span class="text-sm font-normal text-slate-400">/ mo</span></div>
+            <div class="text-xs font-mono text-slate-400 mb-5">~160 hrs / month • Full-Scale</div>
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>End-to-End Remote UX + Berlin Engineering</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Dedicated QA &amp; Security Architecture</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>Executive Governance &amp; AI Rollout</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectTierAndScroll('Tier 3: Enterprise Partnership (€18,400+/mo)')" data-i18n="tier_select_btn" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-obsidian font-semibold text-sm transition-colors">
+            Select Tier
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GUIDED 3-STEP AUDIT & INQUIRY FLOW -->
+  <section id="intake" class="py-16 sm:py-24 bg-white border-b border-borderSubtle">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span data-i18n="intake_eyebrow" class="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-cobalt mb-2">Direct Berlin Engineering Intake</span>
+        <h2 data-i18n="intake_heading" class="text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mb-3">
+          Configure Your 20-Minute Tech Debt &amp; UX Audit
+        </h2>
+        <p data-i18n="intake_subheading" class="text-slate-600 text-base">
+          No automated sales funnels or third-party tracking. Configure your focus below to generate a direct executive brief for Shruthi Sairam in Berlin.
+        </p>
+      </div>
+
+      <!-- Stepper Progress Header -->
+      <div class="flex items-center justify-between max-w-xl mx-auto mb-8 px-2">
+        <div class="flex items-center gap-2">
+          <span id="step-dot-1" class="w-8 h-8 rounded-full bg-cobalt text-white font-mono text-xs font-bold flex items-center justify-center">1</span>
+          <span class="text-xs sm:text-sm font-semibold text-obsidian">Scope &amp; Tier</span>
+        </div>
+        <div class="flex-1 h-px bg-borderSubtle mx-3"></div>
+        <div class="flex items-center gap-2">
+          <span id="step-dot-2" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 border border-borderSubtle font-mono text-xs font-bold flex items-center justify-center">2</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-500">Company Context</span>
+        </div>
+        <div class="flex-1 h-px bg-borderSubtle mx-3"></div>
+        <div class="flex items-center gap-2">
+          <span id="step-dot-3" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 border border-borderSubtle font-mono text-xs font-bold flex items-center justify-center">3</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-500">Brief Ready</span>
+        </div>
+      </div>
+
+      <!-- Multi-Step Form Card -->
+      <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-10 shadow-lg">
+        <!-- STEP 1 -->
+        <div id="intake-step-1" class="space-y-6 animate-panel">
+          <div>
+            <label for="selected-focus" class="block text-sm font-bold text-obsidian mb-2">Primary Bottleneck or Diagnostic Focus</label>
+            <select id="selected-focus" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-cobalt">
+              <option value="Low User Adoption & Legacy Friction">Low User Adoption &amp; Legacy Friction (UI/UX + IAM Modernization)</option>
+              <option value="Slow Release Cycles & Manual QA">Slow Release Cycles &amp; Manual QA (Playwright / Cypress CI/CD)</option>
+              <option value="Stalled AI Readiness & Compliance Risk">Stalled AI Readiness &amp; Compliance Risk (EU AI Act Art. 50 + GDPR)</option>
+              <option value="Full-Stack Architecture & Legacy Refactoring">Full-Stack Architecture &amp; Legacy Refactoring (React / Node / Keycloak)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="selected-tier" class="block text-sm font-bold text-obsidian mb-2">Preferred Engagement Model</label>
+            <select id="selected-tier" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-cobalt">
+              <option value="Entry Sprint: 2-Week Diagnostic Audit">Entry Sprint: 2-Week Diagnostic Audit (Fixed-Scope)</option>
+              <option value="Tier 1: Advisory Retainer (€2,500/mo)">Tier 1: Advisory Retainer (€2,500 / month • ~20 hrs)</option>
+              <option value="Tier 2: Modernization Pod (€9,200–€10,000/mo)" selected>Tier 2: Modernization Pod (€9,200 – €10,000 / month • ~80 hrs)</option>
+              <option value="Tier 3: Enterprise Partnership (€18,400+/mo)">Tier 3: Enterprise Partnership (€18,400+ / month • ~160 hrs)</option>
+            </select>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="goToIntakeStep(2)" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-semibold text-sm transition-all">
+              <span>Continue to Company Details</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="intake-step-2" class="hidden space-y-5 animate-panel">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="company-name" class="block text-sm font-bold text-obsidian mb-1.5">Company / Organization Name *</label>
+              <input id="company-name" type="text" placeholder="e.g., Müller Industrietechnik GmbH" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-cobalt" />
+            </div>
+            <div>
+              <label for="work-email" class="block text-sm font-bold text-obsidian mb-1.5">Corporate Email Address *</label>
+              <input id="work-email" type="email" placeholder="name@company.de" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-cobalt" />
+            </div>
+          </div>
+
+          <div>
+            <label for="company-size" class="block text-sm font-bold text-obsidian mb-1.5">Organization Size (DACH / EU)</label>
+            <select id="company-size" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-cobalt">
+              <option value="50–250 Employees (Mittelstand)">50–250 Employees (Mittelstand)</option>
+              <option value="250–1,000 Employees (Upper Mid-Market)">250–1,000 Employees (Upper Mid-Market)</option>
+              <option value="1,000+ Employees (Enterprise)">1,000+ Employees (Enterprise)</option>
+              <option value="Software Vendor / ISV">Software Vendor / B2B SaaS ISV</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="project-context" class="block text-sm font-bold text-obsidian mb-1.5">Optional System Context (No confidential PII required)</label>
+            <textarea id="project-context" rows="3" placeholder="Briefly describe your legacy stack, manual QA bottleneck, or upcoming EU AI Act / modernization milestone..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-cobalt"></textarea>
+          </div>
+
+          <p id="intake-error" class="hidden text-xs font-semibold text-red-600">
+            Please provide both your Company Name and a valid Corporate Email Address to generate your audit brief.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="goToIntakeStep(1)" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-white font-semibold text-sm transition-colors">
+              ← Back
+            </button>
+            <button type="button" onclick="submitIntakeForm()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition-all">
+              <span>Generate Audit Request Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: CONFIRMATION & COPYABLE BRIEF -->
+        <div id="intake-step-3" class="hidden space-y-6 animate-panel">
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+            <svg class="w-6 h-6 text-emeraldLegal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <h3 class="font-bold text-base">Executive Audit Brief Prepared</h3>
+              <p class="text-sm text-emerald-900 mt-0.5">
+                Your scoped diagnostic brief is ready for direct transmission to <a href="mailto:shruthi@solvic.de" class="underline font-semibold">shruthi@solvic.de</a> in Berlin, Germany.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formatted Summary Box -->
+          <div class="rounded-xl bg-white border border-borderSubtle p-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500 font-medium">Organization:</span>
+              <span id="summary-company" class="font-bold text-obsidian"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500 font-medium">Contact Email:</span>
+              <span id="summary-email" class="font-mono text-slate-800"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500 font-medium">Company Size:</span>
+              <span id="summary-size" class="text-slate-800"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500 font-medium">Diagnostic Focus:</span>
+              <span id="summary-focus" class="font-semibold text-cobalt text-right"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-100 pb-2">
+              <span class="text-slate-500 font-medium">Engagement Tier:</span>
+              <span id="summary-tier" class="font-semibold text-obsidian text-right"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-medium block mb-1">Context Notes:</span>
+              <p id="summary-context" class="text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-mono"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="goToIntakeStep(1)" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-white font-semibold text-sm">
+              Edit Parameters
+            </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="copy-brief-btn" onclick="copyInquiryBrief()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span id="copy-brief-text">Copy Inquiry Brief</span>
+              </button>
+              <a id="mailto-brief-link" href="mailto:shruthi@solvic.de" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-semibold text-sm transition-colors">
+                <span>Open in Email Client</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GERMAN-COMPLIANT FOOTER -->
+  <footer class="bg-obsidian text-slate-300 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="text-xl font-bold tracking-tight lowercase text-white">solvic</span>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-200">.de</span>
+          </div>
+          <p class="text-sm text-slate-400">Creative Strategy. Complex Problem Solving.</p>
+          <p class="text-xs text-slate-500 mt-1">Solvic — Shruthi Sairam • Berlin, Germany • <a href="mailto:shruthi@solvic.de" class="text-slate-300 hover:text-white underline">shruthi@solvic.de</a></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emeraldLegal/15 border border-emeraldLegal/40 text-emerald-300 text-xs font-mono font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Zero-Cookie Technical Setup • GDPR Compliant
+          </span>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Solvic (solvic.de) — Shruthi Sairam. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="openLegalModal('impressum')" class="text-slate-300 hover:text-white underline font-medium py-1">
+            Impressum (§ 5 DDG)
+          </button>
+          <button type="button" onclick="openLegalModal('datenschutz')" class="text-slate-300 hover:text-white underline font-medium py-1">
+            Datenschutzerklärung (DSGVO)
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LEGAL MODAL OVERLAY (IMPRESSUM & DATENSCHUTZ) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-borderSubtle overflow-hidden animate-panel">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle bg-surface">
+        <h3 id="legal-modal-title" class="text-lg font-bold text-obsidian">Legal Information</h3>
+        <button type="button" onclick="closeLegalModal()" class="p-2 rounded-lg text-slate-500 hover:text-obsidian hover:bg-slate-200/70 focus:outline-none" aria-label="Close Modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <!-- Populated dynamically via JS -->
+      </div>
+      <div class="px-6 py-4 border-t border-borderSubtle bg-surface flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 rounded-xl bg-obsidian text-white text-sm font-semibold hover:bg-slate-800">
+          Close / Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE APPLICATION LOGIC -->
+  <script>
+    // 1. Bilingual EN / DE Dictionary
+    const i18n = {
+      en: {
+        nav_diagnostics: "Diagnostics",
+        nav_before_after: "Before & After",
+        nav_services: "Services",
+        nav_delivery: "Delivery Model",
+        nav_pricing: "Pricing",
+        nav_cta: "Book 20-Min Audit",
+        hero_badge: "DACH ENTERPRISE CONSULTING • BERLIN & REMOTE • EU AI ACT ART. 50 READY",
+        hero_headline: "Enterprise Systems, Elevated by Design & Automation.",
+        hero_subheadline: "Solvic modernizes complex legacy B2B backends across Germany, Austria, and Switzerland—pairing intuitive human-centric UI/UX design with automated QA pipelines and EU-compliant AI workflows.",
+        hero_cta_primary: "Book a 20-Minute Tech Debt & UX Audit",
+        hero_cta_secondary: "Test Before & After Modernization",
+        hero_credibility: "30+ Years Combined Pedigree Across Enterprise Software",
+        badge_sovereignty: "100% EU Data Sovereignty",
+        badge_contracts: "Deliverable-Based B2B Contracts",
+        diag_eyebrow: "Interactive Architecture Diagnosis",
+        diag_heading: "Where Is Your System Slowing You Down?",
+        diag_subheading: "Select an operational bottleneck below to inspect Solvic’s root-cause analysis, concrete deliverables, and estimated ROI prescription.",
+        diag_card1_title: "Low User Adoption & Legacy Friction",
+        diag_card1_desc: "Internal teams struggle with dated ERP/B2B interfaces, excessive clicks, and fragmented role permissions.",
+        diag_card2_title: "Slow Release Cycles & Manual QA",
+        diag_card2_desc: "Days lost to manual regression testing, recurring production bugs, and fragile CI/CD deployments.",
+        diag_card3_title: "Stalled AI Readiness & Compliance Risk",
+        diag_card3_desc: "Technical debt and GDPR / EU AI Act Art. 50 uncertainty block safe internal AI workflow adoption.",
+        comp_eyebrow: "Interactive Modernization Benchmark",
+        comp_heading: "Before & After: Legacy ERP Modernization",
+        comp_subheading: "Drag the divider across the interface to compare an unoptimized legacy B2B monolith against a Solvic-engineered workspace.",
+        comp_btn_legacy: "Legacy View",
+        comp_btn_split: "50/50 Split",
+        comp_btn_modern: "Solvic Modernized",
+        comp_before_label: "BEFORE (Legacy Monolith ERP)",
+        comp_after_label: "AFTER (Solvic Modernized Workspace)",
+        roi_1_label: "Regression Testing Time",
+        roi_2_label: "Internal User Adoption",
+        roi_3_label: "EU Data Residency",
+        serv_eyebrow: "Declared Service Catalog",
+        serv_heading: "Five Focused Engineering & Design Pillars",
+        serv_subheading: "Every engagement is scoped around concrete technical artifacts, measurable quality gates, and strict regulatory clarity.",
+        deliv_eyebrow: "Dual-Tier Execution Architecture",
+        deliv_heading: "Hybrid DACH Delivery Model & Leadership",
+        deliv_subheading: "On-site Berlin engineering accountability paired with senior remote UX and AI strategy—separated by a strict EU Data Sovereignty Firewall.",
+        price_eyebrow: "Transparent DACH Pricing",
+        price_heading: "Productized Engagement Tiers",
+        price_subheading: "Clear scope, predictable monthly volume, and zero hidden agency retainers. All rates exclude statutory VAT (zzgl. USt.).",
+        tier_select_btn: "Select Tier",
+        intake_eyebrow: "Direct Berlin Engineering Intake",
+        intake_heading: "Configure Your 20-Minute Tech Debt & UX Audit",
+        intake_subheading: "No automated sales funnels or third-party tracking. Configure your focus below to generate a direct executive brief for Shruthi Sairam in Berlin."
+      },
+      de: {
+        nav_diagnostics: "Diagnose",
+        nav_before_after: "Vorher & Nachher",
+        nav_services: "Leistungen",
+        nav_delivery: "Liefermodell",
+        nav_pricing: "Preise",
+        nav_cta: "20-Min. Audit buchen",
+        hero_badge: "DACH ENTERPRISE CONSULTING • BERLIN & REMOTE • EU AI ACT ART. 50 READY",
+        hero_headline: "Enterprise-Systeme, optimiert durch Design & Automatisierung.",
+        hero_subheadline: "Solvic modernisiert komplexe B2B-Bestandssysteme in Deutschland, Österreich und der Schweiz – mit nutzerzentriertem UI/UX-Design, automatisierten QA-Pipelines und DSGVO-konformen KI-Workflows.",
+        hero_cta_primary: "20-Minuten Tech-Debt- & UX-Audit buchen",
+        hero_cta_secondary: "Vorher & Nachher interaktiv testen",
+        hero_credibility: "30+ Jahre kombinierte Expertise in Enterprise-Software",
+        badge_sovereignty: "100 % EU-Datensouveränität",
+        badge_contracts: "Ergebnisorientierte B2B-Verträge",
+        diag_eyebrow: "Interaktive Architektur-Diagnose",
+        diag_heading: "Wo bremst Ihr System Ihre Teams aus?",
+        diag_subheading: "Wählen Sie einen Engpass aus, um Ursachenanalyse, konkrete Liefergegenstände und den erwarteten ROI-Hebel einzusehen.",
+        diag_card1_title: "Geringe Nutzerakzeptanz & Legacy-Reibung",
+        diag_card1_desc: "Interne Teams kämpfen mit veralteten ERP-/B2B-Oberflächen, vielen Klickpfaden und unübersichtlichen Rollenrechten.",
+        diag_card2_title: "Langsame Release-Zyklen & manuelle QA",
+        diag_card2_desc: "Tage gehen durch manuelle Regressionstests, Produktionsfehler und fragile CI/CD-Deployments verloren.",
+        diag_card3_title: "Blockierte KI-Readiness & Compliance-Risiko",
+        diag_card3_desc: "Technische Schulden sowie DSGVO- und EU AI Act Art. 50-Unsicherheiten bremsen produktive KI-Workflows.",
+        comp_eyebrow: "Interaktiver Modernisierungs-Vergleich",
+        comp_heading: "Vorher & Nachher: Legacy-ERP-Modernisierung",
+        comp_subheading: "Bewegen Sie den Regler, um einen veralteten B2B-Monolithen mit einem von Solvic modernisierten Workspace zu vergleichen.",
+        comp_btn_legacy: "Legacy-Ansicht",
+        comp_btn_split: "50/50 Vergleich",
+        comp_btn_modern: "Solvic Modernisiert",
+        comp_before_label: "VORHER (Legacy-Monolith-ERP)",
+        comp_after_label: "NACHHER (Solvic Modernisierter Workspace)",
+        roi_1_label: "Regressionstest-Aufwand",
+        roi_2_label: "Interne Nutzerakzeptanz",
+        roi_3_label: "EU-Datenresidenz",
+        serv_eyebrow: "Deklarierter Leistungskatalog",
+        serv_heading: "Fünf fokussierte Engineering- & Design-Säulen",
+        serv_subheading: "Jedes Projekt basiert auf klar definierten Ergebnissen, messbaren Qualitäts-Gates und voller regulatorischer Transparenz.",
+        deliv_eyebrow: "Zweistufige Lieferarchitektur",
+        deliv_heading: "Hybrides DACH-Liefermodell & Führungsteam",
+        deliv_subheading: "Vor-Ort-Verantwortung in Berlin kombiniert mit spezialisierter Remote-UX- und KI-Strategie – getrennt durch eine strikte EU-Datensouveränitäts-Firewall.",
+        price_eyebrow: "Transparente DACH-Konditionen",
+        price_heading: "Produktisierte Engagement-Modelle",
+        price_subheading: "Klarer Leistungsumfang, planbares Monatsvolumen und keine versteckten Agentur-Overheads. Alle Preise zzgl. gesetzlicher USt.",
+        tier_select_btn: "Modell auswählen",
+        intake_eyebrow: "Direkte Projektanfrage Berlin",
+        intake_heading: "20-Minuten Tech-Debt- & UX-Audit konfigurieren",
+        intake_subheading: "Keine Drittanbieter-Tracker oder Marketing-Funnels. Stellen Sie Ihren Fokus zusammen und erstellen Sie ein direktes Briefing für Shruthi Sairam in Berlin."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update toggle button styles
+      const enBtn = document.getElementById('lang-btn-en');
+      const deBtn = document.getElementById('lang-btn-de');
+      if (lang === 'en') {
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-white text-obsidian shadow-sm';
+        deBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-obsidian';
+      } else {
+        deBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-white text-obsidian shadow-sm';
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-obsidian';
+      }
+
+      // Translate static nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      // Re-render active diagnostic panel to reflect language
+      renderDiagnosticPrescription(activeDiagKey);
+    }
+
+    function toggleMobileNav() {
+      const menu = document.getElementById('mobile-nav');
+      menu.classList.toggle('hidden');
+    }
+
+    // 2. Symptom-to-Solution Diagnostic Data & Logic
+    const diagnosticPrescriptions = {
+      adoption: {
+        focusOption: "Low User Adoption & Legacy Friction",
+        pillar: "Pillar 2 & Pillar 3: UI/UX Modernization + Full-Stack & IAM Refactoring",
+        timeline: "2-Week Audit → 4–8 Week Modernization Pod",
+        roi: "+3.4x Task Completion Speed & Reduced Onboarding Overhead",
+        rootCauseEn: "Monolithic legacy frontends force domain specialists through 10–15 redundant screens without role-based views or modern SSO/RBAC boundaries.",
+        rootCauseDe: "Monolithische Legacy-Oberflächen zwingen Fachabteilungen durch 10–15 redundante Masken ohne rollenbasierte Ansichten oder moderne SSO/RBAC-Strukturen.",
+        deliverables: [
+          "Heuristic Usability & Workflow Friction Audit Report",
+          "Role-Based Component Design System (WCAG / BFSG Compliant)",
+          "Modular React.js / Node.js Frontend + Keycloak OIDC/RBAC Integration"
+        ]
+      },
+      qa: {
+        focusOption: "Slow Release Cycles & Manual QA",
+        pillar: "Pillar 4: QA Automation & CI/CD Quality Engineering",
+        timeline: "2-Week Test Coverage Audit → 3–6 Week CI/CD Pipeline Rollout",
+        roi: "-68% Manual Regression Effort & Zero-Surprise Releases",
+        rootCauseEn: "Reliance on manual spreadsheet regression checklists creates multi-day release bottlenecks and allows API/UI regressions to reach production.",
+        rootCauseDe: "Manuelle Regressionstests erzeugen mehrtägige Release-Engpässe und lassen kritische API- und UI-Fehler unbemerkt in die Produktion gelangen.",
+        deliverables: [
+          "Automated End-to-End & REST API Test Suite (Playwright / Cypress / Selenium)",
+          "Automated CI/CD Quality Gates & Deterministic Test Data Seeding",
+          "Defect Prevention Runbook & Release Readiness Dashboard"
+        ]
+      },
+      ai: {
+        focusOption: "Stalled AI Readiness & Compliance Risk",
+        pillar: "Pillar 2 & Pillar 5: Enterprise AI Workflow Integration & EU AI Act Art. 50 Compliance",
+        timeline: "2-Week AI Feasibility Sprint → 4-Week Governance PoC",
+        roi: "Audit-Ready EU AI Act Compliance & Safe Internal AI Automation",
+        rootCauseEn: "Unclear data boundaries between internal ERP data and LLM endpoints—combined with missing human-in-the-loop disclosures—stall legal sign-off.",
+        rootCauseDe: "Unklare Datengrenzen zwischen internen ERP-Daten und KI-Endpunkten sowie fehlende Human-in-the-Loop-Kennzeichnungen blockieren die rechtliche Freigabe.",
+        deliverables: [
+          "EU AI Act Article 50 Transparency & Disclosure UI Specifications",
+          "GDPR-Compliant AI Orchestration Middleware Blueprint (EU-Hosted)",
+          "Human-in-the-Loop Verification Controls & Governance Checklist"
+        ]
+      }
+    };
+
+    let activeDiagKey = 'adoption';
+
+    function selectDiagnostic(key) {
+      activeDiagKey = key;
+
+      // Update selector card states
+      ['adoption', 'qa', 'ai'].forEach(k => {
+        const btn = document.getElementById(`diag-btn-${k}`);
+        const badge = btn.querySelector('.diag-pill');
+        if (k === key) {
+          btn.className = 'diag-selector text-left p-6 rounded-2xl bg-white border-2 border-cobalt shadow-md transition-all focus:outline-none';
+          badge.className = 'diag-pill text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-cobalt text-white';
+          badge.textContent = currentLang === 'de' ? 'Aktiv' : 'Active Diagnosis';
+        } else {
+          btn.className = 'diag-selector text-left p-6 rounded-2xl bg-white border border-borderSubtle hover:border-slate-300 shadow-sm transition-all focus:outline-none';
+          badge.className = 'diag-pill text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+          badge.textContent = currentLang === 'de' ? 'Auswählen' : 'Select Symptom';
+        }
+      });
+
+      renderDiagnosticPrescription(key);
+    }
+
+    function renderDiagnosticPrescription(key) {
+      const item = diagnosticPrescriptions[key];
+      const container = document.getElementById('diagnostic-prescription');
+      const rootCauseText = currentLang === 'de' ? item.rootCauseDe : item.rootCauseEn;
+      const ctaLabel = currentLang === 'de'
+        ? 'Audit-Anfrage mit diesem Fokus vorausfüllen'
+        : 'Pre-Fill Audit Request with This Focus';
+
+      container.innerHTML = `
+        <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50 border border-blue-100 text-cobalt text-xs font-mono font-semibold">
+              <span>RECOMMENDED INTERVENTION • ${item.pillar}</span>
+            </div>
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                ${currentLang === 'de' ? 'Architektonische Ursachenanalyse' : 'Root Cause Analysis'}
+              </h4>
+              <p class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">
+                ${rootCauseText}
+              </p>
+            </div>
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                ${currentLang === 'de' ? 'Konkrete Liefergegenstände' : 'Concrete Deliverables'}
+              </h4>
+              <ul class="space-y-2">
+                ${item.deliverables.map(d => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span class="text-emeraldLegal font-bold mt-0.5">✓</span>
+                    <span>${d}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-xl bg-surface border border-borderSubtle p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase text-slate-500 block">Typical Timeline</span>
+              <span class="text-sm font-bold text-obsidian">${item.timeline}</span>
+            </div>
+            <div class="pt-3 border-t border-borderSubtle">
+              <span class="text-[11px] font-mono uppercase text-slate-500 block">Estimated ROI Impact</span>
+              <span class="text-sm font-bold text-emeraldLegal">${item.roi}</span>
+            </div>
+            <div class="pt-3">
+              <button type="button" onclick="prefillFocusAndScroll('${item.focusOption}')" class="w-full py-3.5 px-4 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                <span>${ctaLabel}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function prefillFocusAndScroll(focusValue) {
+      const select = document.getElementById('selected-focus');
+      select.value = focusValue;
+      goToIntakeStep(1);
+      document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Before & After Split-Screen Slider Logic
+    const compareRange = document.getElementById('compare-range');
+    const compareBeforeLayer = document.getElementById('compare-before-layer');
+    const compareDivider = document.getElementById('compare-divider');
+
+    function setComparePosition(percent) {
+      const clamped = Math.max(5, Math.min(95, Number(percent)));
+      compareRange.value = clamped;
+      compareBeforeLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      compareDivider.style.left = `${clamped}%`;
+
+      // Highlight active quick button
+      const btnLegacy = document.getElementById('view-btn-legacy');
+      const btnSplit = document.getElementById('view-btn-split');
+      const btnModern = document.getElementById('view-btn-modern');
+      [btnLegacy, btnSplit, btnModern].forEach(b => {
+        b.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-700 hover:bg-white transition-all';
+      });
+      if (clamped >= 75) {
+        btnLegacy.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-cobalt shadow-sm transition-all';
+      } else if (clamped <= 25) {
+        btnModern.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-cobalt shadow-sm transition-all';
+      } else {
+        btnSplit.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-cobalt shadow-sm transition-all';
+      }
+    }
+
+    compareRange.addEventListener('input', (e) => {
+      setComparePosition(e.target.value);
+    });
+
+    // 4. Five-Pillar Service Catalog Data & Tabs
+    const servicePillars = [
+      {
+        code: "PILLAR 01",
+        title: "Two-Week Diagnostic UX & Technical Debt Audits",
+        lead: "Shruthi Sairam (Berlin) & Sarath Kumar K V (Remote)",
+        summary: "Structured 10-day diagnostic evaluation of existing B2B applications—isolating usability friction, legacy architectural bottlenecks, and manual QA regression costs.",
+        deliverables: [
+          "Written Diagnostic Audit Report & Architecture Bottleneck Map",
+          "Prioritized Technical & UX Remediation Roadmap",
+          "Executive Effort-to-ROI Impact Matrix"
+        ],
+        stack: ["Heuristic UX Audit", "Architecture Profiling", "QA Coverage Analysis", "ROI Modeling"]
+      },
+      {
+        code: "PILLAR 02",
+        title: "Enterprise UI/UX Strategy, Design Systems & EU AI Act (Article 50) Compliance",
+        lead: "Sarath Kumar K V (Remote Strategic Lead • Anonymized Specs)",
+        summary: "Creation of modular enterprise component libraries, role-based operational dashboards, WCAG/BFSG accessibility compliance, and EU AI Act Article 50 user transparency disclosures.",
+        deliverables: [
+          "Interactive Wireframes & User Journey Blueprints",
+          "Scalable Enterprise Component Design System Specifications",
+          "EU AI Act Article 50 Interface Transparency & Disclosure Guidelines"
+        ],
+        stack: ["Design Systems", "WCAG / BFSG", "EU AI Act Art. 50", "Role-Based UX", "GDPR SCCs"]
+      },
+      {
+        code: "PILLAR 03",
+        title: "Legacy Software Modernization & Full-Stack B2B Engineering",
+        lead: "Shruthi Sairam (On-Site / Berlin, Germany)",
+        summary: "Refactoring monolithic legacy software into modular web applications and documented REST APIs, paired with hardened enterprise Identity and Access Management (IAM).",
+        deliverables: [
+          "Production-Ready Modular Web Applications & Documented REST APIs",
+          "Enterprise IAM & Security Architecture (SSO, RBAC, MFA, SIEM Logging)",
+          "Technical Deployment Runbooks & Handover Documentation"
+        ],
+        stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Keycloak", "OIDC", "JWT", "RBAC", "MFA", "SIEM"]
+      },
+      {
+        code: "PILLAR 04",
+        title: "QA Automation & CI/CD Quality Engineering",
+        lead: "Shruthi Sairam (On-Site / Berlin, Germany)",
+        summary: "Architecture and scripting of deterministic end-to-end, API, and regression test suites integrated directly into automated CI/CD release gates.",
+        deliverables: [
+          "Automated End-to-End & API Regression Test Frameworks",
+          "CI/CD Pipeline Quality Gates & Automated Execution Reporting",
+          "Defect Prevention & Test Data Governance Documentation"
+        ],
+        stack: ["Playwright", "Cypress", "Selenium", "Java", "JavaScript", "REST API Testing", "CI/CD Gates"]
+      },
+      {
+        code: "PILLAR 05",
+        title: "Enterprise AI Workflow Integration & Feasibility Engineering",
+        lead: "Shruthi Sairam (Berlin) & Sarath Kumar K V (Remote)",
+        summary: "Technical feasibility assessment, workflow orchestration, and API-level integration of intelligent document and data processing into internal enterprise systems with human-in-the-loop controls.",
+        deliverables: [
+          "Enterprise AI Feasibility & Data-Boundary Architecture Blueprint",
+          "Proof-of-Concept (PoC) Integration Middleware",
+          "Human-in-the-Loop Operational Governance Checklist"
+        ],
+        stack: ["LLM API Orchestration", "Document Processing", "Human-in-the-Loop", "EU Data Residency"]
+      }
+    ];
+
+    function selectServicePillar(index) {
+      // Update tab styles
+      document.querySelectorAll('.pillar-tab').forEach((tab, idx) => {
+        if (idx === index) {
+          tab.className = 'pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white shadow-sm transition-all';
+        } else {
+          tab.className = 'pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-borderSubtle hover:border-slate-300 transition-all';
+        }
+      });
+
+      const p = servicePillars[index];
+      const card = document.getElementById('pillar-detail-card');
+      card.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 border border-blue-100 text-cobalt text-xs font-mono font-bold">${p.code}</span>
+              <span class="text-xs font-mono text-slate-500">Lead: ${p.lead}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-obsidian">${p.title}</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.summary}</p>
+            <div class="pt-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-2">Technical Stack &amp; Standards</span>
+              <div class="flex flex-wrap gap-2">
+                ${p.stack.map(s => `<span class="px-2.5 py-1 rounded-lg bg-surface border border-borderSubtle text-xs font-mono font-medium text-slate-800">${s}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-xl bg-surface border border-borderSubtle p-6">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-3.5">Contractual Deliverables</h4>
+            <ul class="space-y-3">
+              ${p.deliverables.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-800 font-medium">
+                  <span class="text-emeraldLegal font-bold mt-0.5">✓</span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Pricing Tier Pre-Selection & 3-Step Intake Flow
+    function selectTierAndScroll(tierLabel) {
+      const select = document.getElementById('selected-tier');
+      select.value = tierLabel;
+      goToIntakeStep(1);
+      document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goToIntakeStep(step) {
+      [1, 2, 3].forEach(s => {
+        const panel = document.getElementById(`intake-step-${s}`);
+        const dot = document.getElementById(`step-dot-${s}`);
+        if (s === step) {
+          panel.classList.remove('hidden');
+          dot.className = 'w-8 h-8 rounded-full bg-cobalt text-white font-mono text-xs font-bold flex items-center justify-center';
+        } else {
+          panel.classList.add('hidden');
+          if (s < step) {
+            dot.className = 'w-8 h-8 rounded-full bg-emeraldLegal text-white font-mono text-xs font-bold flex items-center justify-center';
+          } else {
+            dot.className = 'w-8 h-8 rounded-full bg-slate-100 text-slate-500 border border-borderSubtle font-mono text-xs font-bold flex items-center justify-center';
+          }
+        }
+      });
+    }
+
+    let generatedBriefText = "";
+
+    function submitIntakeForm() {
+      const company = document.getElementById('company-name').value.trim();
+      const email = document.getElementById('work-email').value.trim();
+      const size = document.getElementById('company-size').value;
+      const focus = document.getElementById('selected-focus').value;
+      const tier = document.getElementById('selected-tier').value;
+      const context = document.getElementById('project-context').value.trim() || "No additional notes provided.";
+      const errEl = document.getElementById('intake-error');
+
+      if (!company || !email || !email.includes('@')) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      document.getElementById('summary-company').textContent = company;
+      document.getElementById('summary-email').textContent = email;
+      document.getElementById('summary-size').textContent = size;
+      document.getElementById('summary-focus').textContent = focus;
+      document.getElementById('summary-tier').textContent = tier;
+      document.getElementById('summary-context').textContent = context;
+
+      generatedBriefText = [
+        "SOLVIC (solvic.de) — 20-MINUTE TECH DEBT & UX AUDIT BRIEF",
+        "----------------------------------------------------------",
+        `Organization: ${company}`,
+        `Corporate Email: ${email}`,
+        `Company Size: ${size}`,
+        `Diagnostic Focus: ${focus}`,
+        `Engagement Model: ${tier}`,
+        `Context Notes: ${context}`,
+        "----------------------------------------------------------",
+        "Recipient: Shruthi Sairam (Founder & Managing Director, Berlin) — shruthi@solvic.de"
+      ].join("\n");
+
+      const mailSubject = encodeURIComponent(`Solvic Audit Inquiry: ${company} (${focus})`);
+      const mailBody = encodeURIComponent(generatedBriefText);
+      document.getElementById('mailto-brief-link').href = `mailto:shruthi@solvic.de?subject=${mailSubject}&body=${mailBody}`;
+
+      goToIntakeStep(3);
+    }
+
+    function copyInquiryBrief() {
+      const textarea = document.createElement('textarea');
+      textarea.value = generatedBriefText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-brief-text');
+        label.textContent = 'Copied to Clipboard ✓';
+        setTimeout(() => {
+          label.textContent = 'Copy Inquiry Brief';
+        }, 2500);
+      } catch (e) {
+        // Fallback if copy blocked
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 6. German Legal Modals (Impressum § 5 DDG & Datenschutzerklärung DSGVO)
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+
+      if (type === 'impressum') {
+        title.textContent = 'Impressum (§ 5 DDG — Digitale-Dienste-Gesetz)';
+        body.innerHTML = `
+          <p class="font-semibold text-obsidian">Angaben gemäß § 5 DDG:</p>
+          <p>
+            <strong>Solvic</strong> (Geschäftsbezeichnung)<br />
+            Inhaberin &amp; Geschäftsführung: <strong>Shruthi Sairam</strong> (Founder &amp; Managing Director)<br />
+            Standort: Berlin, Bundesrepublik Deutschland
+          </p>
+          <p>
+            <strong>Kontakt:</strong><br />
+            E-Mail: <a href="mailto:shruthi@solvic.de" class="text-cobalt underline">shruthi@solvic.de</a><br />
+            Web: https://solvic.de
+          </p>
+          <p>
+            <strong>Berufsrechtliche Einordnung &amp; Tätigkeitsbereich:</strong><br />
+            Freiberufliche Ingenieur-, Softwarearchitektur-, Qualitätssicherungs- (QA) und IT-Beratungstätigkeit gemäß <strong>§ 18 Abs. 1 Nr. 1 EStG</strong>.
+          </p>
+          <p>
+            <strong>Hinweis zur Leistungserbringung (Keine Arbeitnehmerüberlassung):</strong><br />
+            Solvic erbringt ausschließlich eigenverantwortliche, ergebnisorientierte Beratungs-, Design- und Softwareentwicklungsleistungen auf Basis schriftlicher Dienst- und Werkverträge. Es erfolgt keine gewerbsmäßige Arbeitnehmerüberlassung (AÜG) und kein Handel mit Hard- oder Softwarelizenzen.
+          </p>
+        `;
+      } else {
+        title.textContent = 'Datenschutzerklärung (DSGVO / GDPR)';
+        body.innerHTML = `
+          <p class="font-semibold text-obsidian">1. Datenschutz auf einen Blick (Zero-Cookie-Architektur)</p>
+          <p>
+            Diese Website (<strong>solvic.de</strong>) wurde nach dem Grundsatz der Datensparsamkeit (Art. 5 Abs. 1 lit. c DSGVO) entwickelt. Wir setzen <strong>keine Tracking-Cookies</strong>, keine Werbenetzwerke und keine externen Schriftarten-CDNs (kein Nachladen von Google Fonts) ein, sodass beim Seitenaufruf keine IP-Adressen an Drittanbieter übermittelt werden.
+          </p>
+          <p class="font-semibold text-obsidian">2. Verantwortliche Stelle (Art. 4 Nr. 7 DSGVO)</p>
+          <p>
+            Solvic — Shruthi Sairam<br />
+            Berlin, Deutschland<br />
+            E-Mail: <a href="mailto:shruthi@solvic.de" class="text-cobalt underline">shruthi@solvic.de</a>
+          </p>
+          <p class="font-semibold text-obsidian">3. Verarbeitung von Projektanfragen &amp; EU-Datenresidenz</p>
+          <p>
+            Wenn Sie das interaktive Audit-Formular nutzen, werden Ihre Eingaben ausschließlich lokal in Ihrem Browser zu einem Briefing zusammengefasst und erst durch Ihre eigene E-Mail-Übermittlung an <strong>shruthi@solvic.de</strong> gesendet (Art. 6 Abs. 1 lit. b DSGVO – vorvertragliche Maßnahmen). Produktionscodebases und personenbezogene Kundendaten verbleiben vollständig innerhalb Deutschlands/der EU. Remote-UX-Konzeptionen erfolgen ausschließlich auf Basis anonymisierter Spezifikationen unter EU-Standardvertragsklauseln (SCCs).
+          </p>
+          <p class="font-semibold text-obsidian">4. Ihre Rechte nach der DSGVO</p>
+          <p>
+            Sie haben jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde (z. B. Berliner Beauftragte für Datenschutz und Informationsfreiheit).
+          </p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('legal-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLegalModal();
+    });
+
+    // Initialize interactive sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDiagnostic('adoption');
+      selectServicePillar(0);
+      setComparePosition(50);
+    });
+  </script>
+</body>
+</html>
